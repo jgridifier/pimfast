@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pimfast"
+version = "0.1.0"
+description = "Fast probabilistic index models with cluster-robust inference"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "jgridifier"}]
+keywords = [
+    "probabilistic-index-model",
+    "pim",
+    "nonparametric",
+    "cluster-robust",
+    "permutation-test",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "numba>=0.57"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pandas>=1.5"]
+dev = ["build", "twine"]
+
+[project.urls]
+Homepage = "https://jgridifier.github.io/pimfast/"
+Documentation = "https://jgridifier.github.io/pimfast/"
+Source = "https://github.com/jgridifier/pimfast"
+Issues = "https://github.com/jgridifier/pimfast/issues"
+Changelog = "https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: long simulations (deselect with -m 'not slow')"]
