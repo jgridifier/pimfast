@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works · pimfast</title>
+<meta name="description" content="How pimfast works: intuition and math">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/pimfast/blob/main/llms.txt" title="llms.txt">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>pimfast</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/pimfast">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">How it works</p>
+<h1>The intuition and the math</h1>
+<p class="lede">A probabilistic index is the probability that a random outcome from one group exceeds a random outcome from another. PIMs model that probability as a function of covariates.</p>
+</section>
+<main>
+<article class="prose">
+<nav class="toc" aria-label="On this page"><a href="#intuition">The intuition</a><a href="#math">The math</a><a href="#null">The null and the test</a><a href="#assumptions">Assumptions</a></nav>
+<h2 id="intuition">The intuition</h2>
+<p>For two observations <em>i</em> and <em>j</em> in the same block, the probabilistic index is PI = P(Y<sub>i</sub> &lt; Y<sub>j</sub>) + &frac12; P(Y<sub>i</sub> = Y<sub>j</sub>). A PIM models this as a function of the covariate difference Z<sub>ij</sub> = X<sub>j</sub> &minus; X<sub>i</sub>: PI(Z<sub>ij</sub>) = g<sup>&minus;1</sup>(Z<sub>ij</sub> &beta;), where <em>g</em> is a link function (logit or probit).</p>
+<figure>
+<div class="ph">Concept figure: a real plot from the package on SYNTHETIC data (or Grok Imagine art)</div>
+<figcaption><b>Figure 1.</b> Within-block pairs and fitted probabilistic index curves on synthetic data.</figcaption>
+</figure>
+<h2 id="math">The math</h2>
+<p>Write inline math as \( x_t \) and display math between double dollars:</p>
+$$ D = \frac{\sum (s_{ij}+s_{jk})\,(1-\theta_{ijk}/180)}{\sum (s_{ij}+s_{jk})} $$
+<p>Let <em>I<sub>ij</sub></em> = 1(Y<sub>i</sub> &lt; Y<sub>j</sub>) + &frac12; 1(Y<sub>i</sub> = Y<sub>j</sub>) be the pseudo-observation. The score equations are \( U(\beta) = \sum_{(i,j)} Z_{ij}^\top (I_{ij} - g^{-1}(Z_{ij}\beta)) = 0 \). Newton&ndash;Raphson: &beta;<sup>(t+1)</sup> = &beta;<sup>(t)</sup> + H<sup>&minus;1</sup>U, where \( H = \sum Z_{ij} Z_{ij}^\top g'(Z_{ij}\beta) \). The cluster-jackknife variance: \( \hat{V}_{\text{jack}} = \frac{G-1}{G} \sum_{g=1}^{G} (\hat{\beta}_{-g} - \bar{\beta})(\hat{\beta}_{-g} - \bar{\beta})^\top \)</p>
+<h2 id="null">The null and the test</h2>
+<p>The within-block null permutes Y within each block independently (Fisher exchangeability). Under H<sub>0</sub>: &beta; = 0, any permutation of outcomes within a block is equally likely. The permutation p-value is the fraction of 10,000 permuted fits with |&beta;*| &ge; |&beta;<sub>obs</sub>|. The cluster null permutes entire entity histories across blocks.</p>
+<h2 id="assumptions">Assumptions</h2>
+<ul><li><strong>Exchangeability within blocks.</strong> Conditional on the block, the assignment of outcomes to covariate values is exchangeable. This holds when treatment within a block is as-good-as-random.</li><li><strong>Independence across clusters.</strong> Observations in different clusters are independent. Within a cluster, dependence is handled by the jackknife SE or the cluster permutation test.</li></ul>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>pimfast</h4><p>Fast probabilistic index models with cluster-robust inference</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/pimfast/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/pimfast">Repository</a><a href="https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/pimfast/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/pimfast/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

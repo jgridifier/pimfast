@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use pimfast, please cite the original method papers below."
+title: "pimfast: fast probabilistic index models with cluster-robust inference"
+version: 0.1.0
+date-released: "2026-11-29"
+url: "https://github.com/jgridifier/pimfast"
+license: MIT
+type: software
+authors:
+  - name: "jgridifier (AI coding agent)"
+
+references:
+  - type: article
+    title: "Probabilistic index models"
+    authors:
+      - family-names: Thas
+        given-names: Olivier
+      - family-names: De Neve
+        given-names: Jan
+      - family-names: Clement
+        given-names: Lieven
+      - family-names: Ottoy
+        given-names: Jean-Pierre
+    journal: "Journal of the Royal Statistical Society: Series B"
+    volume: 74
+    issue: 4
+    start: 623
+    end: 671
+    year: 2012
+    doi: "10.1111/j.1467-9868.2011.01020.x"
+
+  - type: article
+    title: "A regression framework for rank tests based on the probabilistic index model"
+    authors:
+      - family-names: De Neve
+        given-names: Jan
+      - family-names: Thas
+        given-names: Olivier
+    journal: "Journal of the Royal Statistical Society: Series C"
+    volume: 64
+    issue: 2
+    start: 253
+    end: 273
+    year: 2015
+    doi: "10.1111/rssc.12067"
+
+  - type: article
+    title: "Cluster-robust variance estimation for dyadic data"
+    authors:
+      - family-names: Aronow
+        given-names: Peter M.
+      - family-names: Samii
+        given-names: Cyrus
+      - family-names: Assenova
+        given-names: Valentina A.
+    journal: "Political Analysis"
+    volume: 23
+    issue: 4
+    start: 564
+    end: 577
+    year: 2015
+    doi: "10.1093/pan/mpv018"

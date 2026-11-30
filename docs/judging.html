@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to judge the output · pimfast</title>
+<meta name="description" content="How to judge pimfast output: diagnostics, nulls, failure modes, minimum data">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/pimfast/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>pimfast</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/pimfast">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">How to judge the output</p>
+<h1>Trust it only when the checks say so</h1>
+<p class="lede">Every result comes with <code>.diagnostics()</code> and <code>.null_test()</code>, each returning pass, warn or fail with a reason. This page says what each one means.</p>
+</section>
+<main>
+<article class="prose">
+<nav class="toc" aria-label="On this page"><a href="#diagnostics">Diagnostics</a><a href="#null">The null test</a><a href="#failure">Failure modes</a><a href="#minimum">Minimum data size</a><a href="#notuse">When not to use it</a></nav>
+<h2 id="diagnostics">Diagnostics</h2>
+<div class="table-wrap"><table>
+<tr><th>Check</th><th>What it looks at</th><th>Pass</th><th>Warn</th><th>Fail</th></tr>
+<tr><td><code>convergence</code></td><td>max |gradient| at the solution</td><td><span class="chip pass">pass</span> max |gradient| &lt; 1e-6 &mdash; Newton converged normally.</td><td><span class="chip warn">warn</span> (no warn level for convergence)</td><td><span class="chip fail">fail</span> max |gradient| &ge; 1e-6 &mdash; Newton did not converge; do not trust the coefficient.</td></tr>
+</table></div>
+<h2 id="null">The null test</h2>
+<p>A <strong>fail</strong> verdict (p &le; 0.01) means strong evidence against the null &beta; = 0 at the given test level. A <strong>warn</strong> verdict (p in (0.01, 0.05]) is marginal. A <strong>pass</strong> verdict (p &gt; 0.05) is consistent with the null.</p>
+<div class="callout"><p><b>Reading the p-value.</b> The permutation p-value is two-sided: fraction of permuted |&beta;*| &ge; |&beta;<sub>obs</sub>|. Use <code>kind='within_block'</code> for the primary test; <code>kind='cluster'</code> for robustness when cluster confounding is a concern.</p></div>
+<h2 id="failure">Failure modes</h2>
+<ul><li><b>Sandwich anti-conservatism.</b> Using <code>vcov='sandwich'</code> with strong cluster effects gives 72% coverage instead of 95%. If <code>se_ratio &gt; 1.3</code>, cluster effects dominate and you must use <code>vcov='firm_jack'</code> (the default).</li></ul>
+<h2 id="minimum">Minimum data size</h2>
+<p>From the pre-registered power study (<a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">results</a>):</p>
+<div class="cards"><div class="card"><div class="k">Minimum</div><div class="v">80 clusters &times; 5 blocks (from P4 power study, 500 reps, 80% power at PI = 0.60)</div><p>Pre-registered in <a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">research/PREREG-P4.md</a>. Full table in <a href="https://github.com/jgridifier/pimfast/blob/main/research/results/power_table.csv">research/results/power_table.csv</a>.</p></div></div>
+<figure><div class="ph">Power curve: real numbers from the power study (use a data-driven .chart.lines)</div><figcaption><b>Figure 1.</b> P4 power study: fraction of 500 simulated panels (PI = 0.60, &beta; &asymp; 0.405) where the Wald test rejects at &alpha; = 0.05.</figcaption></figure>
+<h2 id="notuse">When not to use it</h2>
+<ul><li>Fewer than 10 clusters — the jackknife SE is unreliable. See the power table.</li></ul>
+<p>Agents read the same content in <a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a>.</p>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>pimfast</h4><p>Fast probabilistic index models with cluster-robust inference</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/pimfast/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/pimfast">Repository</a><a href="https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/pimfast/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/pimfast/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

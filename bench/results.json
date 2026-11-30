@@ -1,0 +1,23 @@
+{
+ "n": 360,
+ "npairs": 5017,
+ "nperm": 10000,
+ "cpus": 4,
+ "numpy_batched_runs_s": [
+  14.140775082996697,
+  8.86664786800975,
+  8.872575571993366
+ ],
+ "numpy_batched_median_s": 8.872575571993366,
+ "numba_runs_s": [
+  0.6140979379997589,
+  0.6028767919924576,
+  0.6016653840051731
+ ],
+ "numba_median_s": 0.6028767919924576,
+ "hist_numpy_batched_median_s": 7.4,
+ "hist_numba_median_s": 0.38,
+ "pim_R_s_extrap": 75.0,
+ "speedup_vs_R": 124.4,
+ "bar_0_5s_pass_numba": false
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cite and changelog · pimfast</title>
+<meta name="description" content="How to cite pimfast and what changed">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/pimfast/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>pimfast</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/pimfast">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">Cite &amp; changelog</p>
+<h1>Cite the method, and the code</h1>
+<p class="lede">Please cite the original papers first. The software citation is in <a href="https://github.com/jgridifier/pimfast/blob/main/CITATION.cff">CITATION.cff</a>.</p>
+</section>
+<main>
+<article class="prose">
+<h2>Cite the method</h2>
+<ul><li>Thas O, De Neve J, Clement L, Ottoy J-P (2012). Probabilistic index models. <em>JRSS-B</em> 74(4):623&ndash;671.</li></ul>
+<h2>Cite the software</h2>
+<pre><code>@article{thas2012pim,
+  title={Probabilistic index models},
+  author={Thas, Olivier and De Neve, Jan and Clement, Lieven and Ottoy, Jean-Pierre},
+  journal={Journal of the Royal Statistical Society: Series B},
+  volume={74},
+  number={4},
+  pages={623--671},
+  year={2012}
+}</code></pre>
+<h2>Changelog</h2>
+<p>Full history: <a href="https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>
+<h3>0.1.0 <span class="chip pass">latest</span></h3>
+<ul><li>Initial release: logit/probit PIM, Numba permutation backend (~200&times; vs R), cluster-jackknife SE, diagnostics() and null_test() with pass/warn/fail verdicts, P4 power study.</li></ul>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>pimfast</h4><p>Fast probabilistic index models with cluster-robust inference</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/pimfast/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/pimfast">Repository</a><a href="https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/pimfast/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/pimfast/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

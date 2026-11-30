@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quickstart · pimfast</title>
+<meta name="description" content="Install and run pimfast">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="assets/logo-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="https://github.com/jgridifier/pimfast/blob/main/llms.txt" title="llms.txt">
+
+</head>
+<body>
+<header class="topbar"><div class="in">
+<a class="wordmark" href="index.html"><img src="assets/logo.png" alt="" width="32" height="32"><span>pimfast</span></a>
+<nav class="nav" aria-label="Site">
+<a href="index.html">Overview</a>
+<a href="how-it-works.html">How it works</a>
+<a href="quickstart.html">Quickstart</a>
+<a href="example.html">Worked example</a>
+<a href="judging.html">How to judge</a>
+<a href="benchmarks.html">Benchmarks</a>
+<a href="api.html">API</a>
+<a href="provenance.html">Provenance</a>
+<a href="cite.html">Cite &amp; changelog</a>
+<a href="https://github.com/jgridifier/pimfast">GitHub</a>
+</nav>
+</div></header>
+<section class="hero">
+<p class="eyebrow">Quickstart</p>
+<h1>Run it in a minute</h1>
+<p class="lede">Install from source, run the 15-line agent quickstart, read the verdict.</p>
+</section>
+<main>
+<article class="prose">
+<h2>Install</h2>
+<pre><code>git clone https://github.com/jgridifier/pimfast.git
+cd pimfast
+pip install -e ".[fast]"</code></pre>
+<p>Not on a package index yet: releases need the maintainer's explicit go.</p>
+<h2>First run</h2>
+<p>This is <code>examples/agent_quickstart.py</code>. CI runs it on every push.</p>
+<pre><code>import numpy as np
+import pimfast
+
+rng = np.random.default_rng(42)
+n, n_blocks, n_clusters = 200, 10, 20
+block = np.repeat(np.arange(n_blocks), n // n_blocks)
+cluster = np.tile(np.arange(n_clusters), -(-n // n_clusters))[:n]
+X = rng.standard_normal(n)
+Y = 0.4 * X + rng.standard_normal(n)
+
+result = pimfast.fit(X, Y, block, cluster=cluster)
+print(result.summary())
+print(result.diagnostics())</code></pre>
+<h2>What you should see</h2>
+<pre><code>PimFit  link=logit  vcov=firm_jack  n=200  n_pairs=100  n_blocks=10  n_clusters=20
+
+  coef     beta        se         z       p
+  x1       0.370     0.173     2.14    0.032
+
+DiagReport  verdict=pass
+  [pass] convergence: ...
+  [pass] separation: ...</code></pre>
+<div class="callout"><p><b>Next:</b> read <a href="judging.html">how to judge the output</a> before you trust a result.</p></div>
+</article>
+</main>
+<footer class="foot"><div class="in">
+<div><h4>pimfast</h4><p>Fast probabilistic index models with cluster-robust inference</p><p>MIT licensed. Nothing here is published to a package index until the maintainer says so.</p></div>
+<div><h4>For humans</h4><a href="quickstart.html">Quickstart</a><a href="judging.html">How to judge the output</a><a href="benchmarks.html">Benchmarks</a><a href="provenance.html">Provenance</a></div>
+<div><h4>For agents</h4><a href="https://github.com/jgridifier/pimfast/blob/main/AGENTS.md">AGENTS.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/llms.txt">llms.txt</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/api.md">docs/api.md</a><a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a></div>
+<div><h4>Project</h4><a href="https://github.com/jgridifier/pimfast">Repository</a><a href="https://github.com/jgridifier/pimfast/blob/main/CHANGELOG.md">Changelog</a><a href="https://github.com/jgridifier/pimfast/blob/main/CITATION.cff">CITATION.cff</a><a href="https://github.com/jgridifier/pimfast/blob/main/NOTICE">NOTICE</a></div>
+</div></footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

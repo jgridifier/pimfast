@@ -1,0 +1,40 @@
+# pimfast
+
+> Fast probabilistic index models with cluster-robust inference.
+
+pimfast fits logit and probit probabilistic index models (PIMs) on within-block
+pairs with cluster-jackknife standard errors. It is an independent Python
+implementation of the method from Thas et al. (2012, JRSS-B).
+
+## For agents: start here
+
+- [AGENTS.md](https://github.com/jgridifier/pimfast/blob/main/AGENTS.md) — repo map, invariants, common tasks
+- [docs/api.md](https://github.com/jgridifier/pimfast/blob/main/docs/api.md) — full API reference
+- [docs/HOW_TO_JUDGE.md](https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md) — judging guide (diagnostics, null test, power table)
+- [SKILL.md](https://github.com/jgridifier/pimfast/blob/main/SKILL.md) — when/how/when-not to use this library
+
+## Site
+
+- https://jgridifier.github.io/pimfast/ — overview
+- https://jgridifier.github.io/pimfast/how-it-works.html — method and math
+- https://jgridifier.github.io/pimfast/judging.html — how to judge the output
+- https://jgridifier.github.io/pimfast/benchmarks.html — speed and parity
+- https://jgridifier.github.io/pimfast/api.html — API
+- https://jgridifier.github.io/pimfast/provenance.html — provenance
+
+## Install
+
+```bash
+git clone https://github.com/jgridifier/pimfast.git
+cd pimfast
+pip install -e ".[test]"
+```
+
+## Quick call
+
+```python
+import pimfast
+result = pimfast.fit(X, Y, block, cluster=cluster)
+diag = result.diagnostics()
+nt = result.null_test(kind="within_block", nperm=10000, seed=0)
+```
