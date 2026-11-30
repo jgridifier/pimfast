@@ -25,10 +25,9 @@ import pandas as pd
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent
 # Source paths outside this repo — not available here
-PANEL_CSV = pathlib.Path(
-    "/workspace/rl-scout-1129/docs/methods-scout/runs/2026-11-17/statis/q3_pim_panel.csv"
-)
-ORACLE_JSON = pathlib.Path("/workspace/ms-1117/pim2/oracle.json")
+# Pass both paths on the command line: make_fixture.py PANEL.csv ORACLE.json
+PANEL_CSV = pathlib.Path(sys.argv[1]) if len(sys.argv) > 2 else pathlib.Path("panel.csv")
+ORACLE_JSON = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path("oracle.json")
 OUT = REPO / "tests" / "fixtures" / "oracle.json"
 
 # Column rename map: original name -> generic name

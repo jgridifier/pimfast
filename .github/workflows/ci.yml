@@ -27,10 +27,6 @@ jobs:
       - name: Install package
         run: pip install -e ".[test]"
 
-      # Warm up Numba JIT on the first import so test timings are stable
-      - name: Warm up Numba
-        run: python -c "from pimfast._numba import perm_fit_numba, perm_fit_numpy; import numpy as np; perm_fit_numba(np.ones((4,1)), np.arange(4.0), np.array([0,0,1,1]), 2, 0)"
-
       - name: Run tests
         run: pytest -q --tb=short
 

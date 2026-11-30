@@ -58,14 +58,19 @@ result = pimfast.fit(X, Y, block, cluster=cluster)
 print(result.summary())
 print(result.diagnostics())</code></pre>
 <h2>What you should see</h2>
-<pre><code>PimFit  link=logit  vcov=firm_jack  n=200  n_pairs=100  n_blocks=10  n_clusters=20
+<pre><code>PimFit  n=200  n_pairs=1900  n_blocks=10  link=logit  vcov=firm_jack
+converged=True  n_clusters=20
 
-  coef     beta        se         z       p
-  x1       0.370     0.173     2.14    0.032
-
+  coef          beta            se         z    p(|z|&gt;x)
+-------------------------------------------------------
+  x 1      0.357465      0.096449     3.706      0.0002
 DiagReport  verdict=pass
-  [pass] convergence: ...
-  [pass] separation: ...</code></pre>
+  [pass] convergence: 5.535e-15 (threshold=1e-06)  — Newton converged.
+  [pass] separation: 0 (threshold=0.05)  — No separation detected.
+  [pass] tie_share: 0 (threshold=0.3)  — Tie share 0.0%.
+  [pass] min_pairs_per_block: 190 (threshold=10.0)  — Minimum pairs per block = 190.
+  [pass] n_clusters: 20 (threshold=20.0)  — 20 clusters.
+  [pass] se_ratio: 0.9626 (threshold=1.3)  — max(cluster_se / sandwich_se) = 0.96.</code></pre>
 <div class="callout"><p><b>Next:</b> read <a href="judging.html">how to judge the output</a> before you trust a result.</p></div>
 </article>
 </main>
