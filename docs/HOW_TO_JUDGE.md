@@ -81,10 +81,11 @@ true PI = 0.60 (β ≈ 0.405), 500 reps per cell.
 | 10 | 0.142 | 0.190 | 0.278 |
 | 20 | 0.262 | 0.414 | 0.390 |
 | 40 | 0.586 | 0.718 | 0.756 |
-| 80 | 0.872 | (see results) | (see results) |
+| 80 | 0.872 | **0.952** | **0.968** |
 
 Full results: `research/results/power_table.csv`.
 
-**Minimum recommended**: see `research/results/p4_results.json` for the minimum G
-at T = 10 (or T = 13) that reaches 80% power. On the grid tested, G = 80 is the
-first to pass at T = 5 (power = 0.872). Update this table after the full run.
+**Minimum recommended**: G = 80 clusters × T = 10 blocks for 80% power
+(power = 0.952). No cell with G < 80 reaches 80% power on this grid.
+Cells at G = 80 × T = 5 also pass (power = 0.872).
+Full results in `research/results/p4_power.json`.

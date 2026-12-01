@@ -49,9 +49,15 @@
 <h2 id="failure">Failure modes</h2>
 <ul><li><b>Sandwich anti-conservatism.</b> Using <code>vcov='sandwich'</code> with strong cluster effects gives 72% coverage instead of 95%. If <code>se_ratio &gt; 1.3</code>, cluster effects dominate and you must use <code>vcov='firm_jack'</code> (the default).</li></ul>
 <h2 id="minimum">Minimum data size</h2>
-<p>From the pre-registered power study (<a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">results</a>):</p>
-<div class="cards"><div class="card"><div class="k">Minimum</div><div class="v">80 clusters &times; 5 blocks (from P4 power study, 500 reps, 80% power at PI = 0.60)</div><p>Pre-registered in <a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">research/PREREG-P4.md</a>. Full table in <a href="https://github.com/jgridifier/pimfast/blob/main/research/results/power_table.csv">research/results/power_table.csv</a>.</p></div></div>
-<figure><div class="ph">Power curve: real numbers from the power study (use a data-driven .chart.lines)</div><figcaption><b>Figure 1.</b> P4 power study: fraction of 500 simulated panels (PI = 0.60, &beta; &asymp; 0.405) where the Wald test rejects at &alpha; = 0.05.</figcaption></figure>
+<p>From the pre-registered power study (<a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">PREREG-P4.md</a>, 500 reps per cell, PI&nbsp;=&nbsp;0.60, &beta;&nbsp;&asymp;&nbsp;0.405, SE&nbsp;=&nbsp;<code>firm_jack</code>, &alpha;&nbsp;=&nbsp;0.05 two-sided):</p>
+<div class="table-wrap"><table>
+<tr><th>G (clusters)</th><th>T = 5 blocks</th><th>T = 10 blocks</th><th>T = 13 blocks</th></tr>
+<tr><td>10</td><td>0.142</td><td>0.190</td><td>0.278</td></tr>
+<tr><td>20</td><td>0.262</td><td>0.414</td><td>0.390</td></tr>
+<tr><td>40</td><td>0.586</td><td>0.718</td><td>0.756</td></tr>
+<tr><td>80</td><td>0.872</td><td><strong>0.952</strong></td><td><strong>0.968</strong></td></tr>
+</table></div>
+<div class="cards"><div class="card"><div class="k">Minimum for 80% power</div><div class="v">80 clusters &times; 10 blocks (power&nbsp;=&nbsp;0.952). No cell with G&nbsp;&lt;&nbsp;80 reaches 80% power on this grid.</div><p>Pre-registered in <a href="https://github.com/jgridifier/pimfast/blob/main/research/PREREG-P4.md">research/PREREG-P4.md</a>. Full results in <a href="https://github.com/jgridifier/pimfast/blob/main/research/results/p4_power.json">research/results/p4_power.json</a> and <a href="https://github.com/jgridifier/pimfast/blob/main/research/results/power_table.csv">power_table.csv</a>.</p></div></div>
 <h2 id="notuse">When not to use it</h2>
 <ul><li>Fewer than 10 clusters — the jackknife SE is unreliable. See the power table.</li></ul>
 <p>Agents read the same content in <a href="https://github.com/jgridifier/pimfast/blob/main/docs/HOW_TO_JUDGE.md">docs/HOW_TO_JUDGE.md</a>.</p>
