@@ -1,0 +1,154 @@
+{
+ "prereg": "research/PREREG-P4.md",
+ "beta_true": 0.4054651081081642,
+ "z_crit": 1.96,
+ "reps": 500,
+ "grid": {
+  "G": [
+   10,
+   20,
+   40,
+   80
+  ],
+  "T": [
+   5,
+   10,
+   13
+  ]
+ },
+ "cells": [
+  {
+   "G": 10,
+   "T": 5,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 71,
+   "power": 0.142,
+   "seconds": 0.5
+  },
+  {
+   "G": 10,
+   "T": 10,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 95,
+   "power": 0.19,
+   "seconds": 0.7
+  },
+  {
+   "G": 10,
+   "T": 13,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 139,
+   "power": 0.278,
+   "seconds": 1.0
+  },
+  {
+   "G": 20,
+   "T": 5,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 131,
+   "power": 0.262,
+   "seconds": 0.9
+  },
+  {
+   "G": 20,
+   "T": 10,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 207,
+   "power": 0.414,
+   "seconds": 1.6
+  },
+  {
+   "G": 20,
+   "T": 13,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 195,
+   "power": 0.39,
+   "seconds": 3.0
+  },
+  {
+   "G": 40,
+   "T": 5,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 293,
+   "power": 0.586,
+   "seconds": 2.9
+  },
+  {
+   "G": 40,
+   "T": 10,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 359,
+   "power": 0.718,
+   "seconds": 3.9
+  },
+  {
+   "G": 40,
+   "T": 13,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 378,
+   "power": 0.756,
+   "seconds": 4.9
+  },
+  {
+   "G": 80,
+   "T": 5,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 436,
+   "power": 0.872,
+   "seconds": 15.2
+  },
+  {
+   "G": 80,
+   "T": 10,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 476,
+   "power": 0.952,
+   "seconds": 104.2
+  },
+  {
+   "G": 80,
+   "T": 13,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 484,
+   "power": 0.968,
+   "seconds": 129.9
+  }
+ ],
+ "power_table": {
+  "10": {
+   "5": 0.142,
+   "10": 0.19,
+   "13": 0.278
+  },
+  "20": {
+   "5": 0.262,
+   "10": 0.414,
+   "13": 0.39
+  },
+  "40": {
+   "5": 0.586,
+   "10": 0.718,
+   "13": 0.756
+  },
+  "80": {
+   "5": 0.872,
+   "10": 0.952,
+   "13": 0.968
+  }
+ },
+ "min_G_T10": 80,
+ "min_G_T13": 80,
+ "recommendation": "Minimum 80 clusters \u00d7 10 blocks for 80% power"
+}
