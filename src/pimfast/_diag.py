@@ -111,8 +111,6 @@ class NullTestResult:
 
 
 def _convergence_check(pimfit: "PimFit") -> Check:
-    grad_max = float(np.max(np.abs(pimfit._f["A"] @ pimfit.beta - pimfit._f["A"] @ pimfit.beta)))
-    # Recompute gradient from fit internals
     Z = pimfit._f["Z"]
     I = pimfit._f["I"]
     p = pimfit._f["p"]
@@ -122,8 +120,14 @@ def _convergence_check(pimfit: "PimFit") -> Check:
             "convergence", "fail", grad_max, 1e-6,
             "Newton did not converge: max |gradient| >= 1e-6."
         )
+    if grad_max < 1e-8:
+        return Check("convergence", "pass", grad_max, 1e-8, "Newton converged.")
     if grad_max < 1e-6:
-        return Check("convergence", "pass", grad_max, 1e-6, "Newton converged.")
+        # HEURISTIC: 1e-8/1e-6 thresholds are not from a study
+        return Check(
+            "convergence", "warn", grad_max, 1e-6,
+            f"Newton converged but max |gradient| = {grad_max:.2e} in [1e-8, 1e-6) — inspect results."
+        )
     return Check("convergence", "fail", grad_max, 1e-6,
                  f"Newton did not converge: max |gradient| = {grad_max:.2e}.")
 
@@ -143,7 +147,12 @@ def _separation_check(pimfit: "PimFit") -> Check:
 def _tie_share_check(pimfit: "PimFit") -> Check:
     I = pimfit._f["I"]
     frac = float(np.mean(I == 0.5))
+    if frac > 0.60:
+        # HEURISTIC: 0.60 fail threshold is not from a study
+        return Check("tie_share", "fail", frac, 0.60,
+                     f"{frac:.1%} of pairs are ties — severely reduces power.")
     if frac > 0.30:
+        # HEURISTIC: 0.30 warn threshold is not from a study
         return Check("tie_share", "warn", frac, 0.30,
                      f"{frac:.1%} of pairs are ties — may reduce power.")
     return Check("tie_share", "pass", frac, 0.30, f"Tie share {frac:.1%}.")
@@ -176,10 +185,11 @@ def _n_clusters_check(pimfit: "PimFit") -> Check:
     if G < 10:
         return Check("n_clusters", "fail", float(G), 10.0,
                      f"Only {G} clusters — variance estimate unreliable (need >= 10).")
-    if G < 20:
-        return Check("n_clusters", "warn", float(G), 20.0,
-                     f"Only {G} clusters — power may be low (recommend >= 20).")
-    return Check("n_clusters", "pass", float(G), 20.0,
+    if G < 80:
+        return Check("n_clusters", "warn", float(G), 80.0,
+                     f"Only {G} clusters — below the 80 clusters needed for 80% power "
+                     "at PI 0.60 on the P4 grid.")
+    return Check("n_clusters", "pass", float(G), 80.0,
                  f"{G} clusters.")
 
 
@@ -196,7 +206,13 @@ def _se_ratio_check(pimfit: "PimFit") -> Check:
         ratio = float(np.max(se_firm_jack / np.where(se_sw > 0, se_sw, np.nan)))
     if np.isnan(ratio):
         return Check("se_ratio", "pass", float("nan"), None, "se_ratio: sandwich SE is zero.")
+    if ratio > 2.0:
+        # HEURISTIC: 2.0 fail threshold is not from a study
+        return Check("se_ratio", "fail", ratio, 2.0,
+                     f"max(cluster_se / sandwich_se) = {ratio:.2f} — strong cluster effects; "
+                     "do not use vcov='sandwich'.")
     if ratio > 1.3:
+        # HEURISTIC: 1.3 warn threshold is not from a study
         return Check("se_ratio", "warn", ratio, 1.3,
                      f"max(cluster_se / sandwich_se) = {ratio:.2f} — cluster effects matter; "
                      "do not use vcov='sandwich'.")
