@@ -5,6 +5,7 @@ import numpy as np
 import pytest
 
 import pimfast
+from pimfast._core import vcov_sandwich
 from pimfast._diag import (
     Check,
     DiagReport,
@@ -85,14 +86,31 @@ def test_convergence_pass():
     assert chk.name == "convergence"
 
 
+def test_convergence_warn():
+    """Manufacture warn: converged=True but max gradient in [1e-8, 1e-6)."""
+    n = 10
+    Z = np.ones((n, 1))
+    p = np.full(n, 0.5)
+    target = 5e-7  # in [1e-8, 1e-6)
+    # Z.T @ (I - p) = sum(I - p) = n * (target / n) = target
+    I = p + target / n
+
+    class _Fake:
+        converged = True
+        _f = {"Z": Z, "I": I, "p": p}
+
+    chk = _convergence_check(_Fake())
+    assert chk.verdict == "warn"
+    assert chk.value >= 1e-8
+    assert chk.value < 1e-6
+
+
 def test_convergence_fail():
     """Manufacture a fake PimFit with converged=False."""
     pf = _fit_panel()
-    # Manually override converged flag
-    object.__setattr__(pf, "converged", False) if hasattr(pf, "__slots__") else None
     pf.converged = False
     chk = _convergence_check(pf)
-    assert chk.verdict in ("fail", "pass")  # gradient may still be small
+    assert chk.verdict == "fail"
 
 
 # --- separation check ---
@@ -141,30 +159,30 @@ def test_tie_share_pass():
 
 
 def test_tie_share_warn():
-    """Many Y ties."""
+    """Binary Y -> ~50% ties: warn (> 0.30, < 0.60)."""
     rng = np.random.default_rng(42)
     n = 200
     block = np.repeat(np.arange(10), 20)
     X = rng.standard_normal(n)
-    # Discretize Y to only 2 values -> many ties
     Y = rng.choice([0.0, 1.0], n)
     pf = pimfast.fit(X, Y, block, vcov="sandwich")
     chk = _tie_share_check(pf)
-    assert chk.verdict in ("warn", "pass")  # 50% ties would be warn
+    assert chk.verdict == "warn"
+    assert 0.30 < chk.value <= 0.60
 
 
-def test_tie_share_warn_high():
-    """Binary Y -> ~50% ties."""
-    rng = np.random.default_rng(55)
-    n = 200
-    block = np.repeat(np.arange(10), 20)
-    X = rng.standard_normal(n)
-    # Binary outcome: ~50% ties
-    Y = rng.choice([0.0, 1.0], n)
+def test_tie_share_fail():
+    """All Y the same -> 100% ties > 0.60 fail threshold (HEURISTIC)."""
+    n_blocks = 10
+    n_per_block = 20
+    n = n_blocks * n_per_block
+    block = np.repeat(np.arange(n_blocks), n_per_block)
+    X = np.random.default_rng(1).standard_normal(n)
+    Y = np.ones(n)  # all same -> all pairs tied (I = 0.5 everywhere)
     pf = pimfast.fit(X, Y, block, vcov="sandwich")
     chk = _tie_share_check(pf)
-    # 50% pairs are ties when Y is binary 50/50
-    assert chk.verdict in ("warn", "pass")
+    assert chk.verdict == "fail"
+    assert chk.value > 0.60
 
 
 # --- min_pairs_per_block check ---
@@ -207,10 +225,11 @@ def test_min_pairs_fail():
 # --- n_clusters check ---
 
 def test_n_clusters_pass():
-    pf = _fit_panel(n_clusters=25)
+    """>= 80 clusters passes (P4 power study threshold)."""
+    pf = _fit_panel(n_clusters=80)
     chk = _n_clusters_check(pf)
     assert chk.verdict == "pass"
-    assert chk.value >= 20
+    assert chk.value >= 80
 
 
 def test_n_clusters_warn():
@@ -240,6 +259,28 @@ def test_se_ratio_pass():
     chk = _se_ratio_check(pf)
     # Allow pass or warn depending on data
     assert chk.verdict in ("pass", "warn")
+
+
+def test_se_ratio_warn():
+    """Manufacture warn: scale firm_jack SEs to ratio in (1.3, 2.0] (HEURISTIC thresholds)."""
+    pf = _fit_panel(n_clusters=25)
+    vcov_sw = vcov_sandwich(pf._f, pf.pairs)
+    se_sw = np.sqrt(np.diag(vcov_sw))
+    pf.se = se_sw * 1.6  # ratio = 1.6, in (1.3, 2.0]
+    chk = _se_ratio_check(pf)
+    assert chk.verdict == "warn"
+    assert 1.3 < chk.value <= 2.0
+
+
+def test_se_ratio_fail():
+    """Manufacture fail: scale firm_jack SEs to ratio > 2.0 (HEURISTIC threshold)."""
+    pf = _fit_panel(n_clusters=25)
+    vcov_sw = vcov_sandwich(pf._f, pf.pairs)
+    se_sw = np.sqrt(np.diag(vcov_sw))
+    pf.se = se_sw * 2.5  # ratio = 2.5, > 2.0
+    chk = _se_ratio_check(pf)
+    assert chk.verdict == "fail"
+    assert chk.value > 2.0
 
 
 def test_se_ratio_skip_sandwich():

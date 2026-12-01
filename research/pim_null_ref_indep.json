@@ -1,0 +1,24 @@
+{
+ "pimfast_commit": "867d87a",
+ "panel_seed": 20261129,
+ "results": [
+  {
+   "kind": "within_block",
+   "p_library_seed0": 0.794,
+   "p_reference_seed20261201": 0.7924,
+   "diff": 0.0016000000000000458,
+   "mc_se_of_diff": 0.0057358912123575,
+   "tol": 0.01,
+   "passed": true
+  },
+  {
+   "kind": "cluster",
+   "p_library_seed0": 0.7954,
+   "p_reference_seed20261201": 0.7965,
+   "diff": 0.0010999999999999899,
+   "mc_se_of_diff": 0.005693641189959199,
+   "tol": 0.01,
+   "passed": true
+  }
+ ]
+}

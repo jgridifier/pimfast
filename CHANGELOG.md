@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Diagnostic checks updated to full three-level (pass/warn/fail) coverage:
+  - `tie_share`: added fail level at > 60% (HEURISTIC).
+  - `se_ratio`: added fail level at > 2.0 (HEURISTIC); warn branch now has explicit tests.
+  - `convergence`: added warn level for max gradient in [1e-8, 1e-6) when converged=True (HEURISTIC);
+    pass threshold tightened to < 1e-8.
+  - `n_clusters`: thresholds updated to match P4 power study — warn for 10–79 clusters
+    ("below the 80 clusters needed for 80% power at PI 0.60 on the P4 grid"), pass for ≥ 80.
+- Unit tests now drive every check (convergence, separation, tie_share, min_pairs_per_block,
+  n_clusters, se_ratio) to pass, warn, and fail. Test count: 104.
+- `docs/HOW_TO_JUDGE.md`: updated checks table with HEURISTIC annotations, added
+  independent-seed reference check section (within-block |diff|&nbsp;=&nbsp;0.0016,
+  cluster |diff|&nbsp;=&nbsp;0.0011, both &lt; 0.01).
+- `docs/judging.html`: expanded diagnostics table to all six checks with full three-level
+  descriptions; added independent-seed reference check table and "When not to use it" list.
+
 ## 0.1.1 — 2026-12-01
 
 P4 power study complete (all 12 cells).
