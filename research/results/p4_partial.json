@@ -89,6 +89,15 @@
    "n_rejected": 436,
    "power": 0.872,
    "seconds": 15.2
+  },
+  {
+   "G": 80,
+   "T": 10,
+   "reps": 500,
+   "n_ok": 500,
+   "n_rejected": 476,
+   "power": 0.952,
+   "seconds": 104.2
   }
  ]
 }
