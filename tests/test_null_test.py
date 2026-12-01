@@ -99,3 +99,41 @@ def test_null_test_reference_pvalue():
     r2 = pf.null_test(kind="within_block", nperm=10000, seed=0)
     assert abs(r.pvalue - r2.pvalue) < 1e-10, "not reproducible"
     assert 0.0 <= r.pvalue <= 1.0
+
+
+# P4 null-ref check: within_block (~5 s) and cluster (~3 s) — fast per PREREG criterion
+_NULL_REF_PANEL_SEED = 20261129
+# References from research/results/null_ref_check.json (seed=20261129, nperm=10000, seed=0)
+_P_REF_WITHIN_BLOCK = 0.7940
+_P_REF_CLUSTER = 0.7954
+
+
+def _null_ref_panel():
+    rng = np.random.default_rng(_NULL_REF_PANEL_SEED)
+    n_blocks, n_per_block, n_clusters = 10, 20, 10
+    n = n_blocks * n_per_block
+    block = np.repeat(np.arange(n_blocks), n_per_block)
+    cluster = np.tile(np.arange(n_clusters), -(-n // n_clusters))[:n]
+    X = rng.standard_normal(n)
+    Y = rng.standard_normal(n)  # beta=0
+    return X, Y, block, cluster
+
+
+def test_null_ref_check_within_block():
+    """within_block p within +-0.01 of 10,000-draw reference (panel_seed=20261129)."""
+    X, Y, block, cluster = _null_ref_panel()
+    pf = pimfast.fit(X, Y, block, cluster=cluster)
+    r = pf.null_test(kind="within_block", nperm=10000, seed=0)
+    assert abs(r.pvalue - _P_REF_WITHIN_BLOCK) < 0.01, (
+        f"within_block p={r.pvalue:.4f} differs from reference {_P_REF_WITHIN_BLOCK} by > 0.01"
+    )
+
+
+def test_null_ref_check_cluster():
+    """cluster p within +-0.01 of 10,000-draw reference (panel_seed=20261129)."""
+    X, Y, block, cluster = _null_ref_panel()
+    pf = pimfast.fit(X, Y, block, cluster=cluster)
+    r = pf.null_test(kind="cluster", nperm=10000, seed=0)
+    assert abs(r.pvalue - _P_REF_CLUSTER) < 0.01, (
+        f"cluster p={r.pvalue:.4f} differs from reference {_P_REF_CLUSTER} by > 0.01"
+    )

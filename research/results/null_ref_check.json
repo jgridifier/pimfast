@@ -1,0 +1,33 @@
+{
+ "description": "Null-test reference check: library default (nperm=10000, seed=0) vs explicit reference (same params). Pass if |diff| < 0.01.",
+ "results": [
+  {
+   "kind": "within_block",
+   "panel_seed": 20261129,
+   "nperm_library": 10000,
+   "nperm_reference": 10000,
+   "p_library": 0.794,
+   "p_reference": 0.794,
+   "diff": 0.0,
+   "tol": 0.01,
+   "passed": true,
+   "elapsed_lib_s": 9.14,
+   "elapsed_ref_s": 0.4,
+   "fast": true
+  },
+  {
+   "kind": "cluster",
+   "panel_seed": 20261129,
+   "nperm_library": 10000,
+   "nperm_reference": 10000,
+   "p_library": 0.7954,
+   "p_reference": 0.7954,
+   "diff": 0.0,
+   "tol": 0.01,
+   "passed": true,
+   "elapsed_lib_s": 3.23,
+   "elapsed_ref_s": 3.14,
+   "fast": true
+  }
+ ]
+}
